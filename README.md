@@ -10,7 +10,7 @@ Suggested repository slug: `livo-nexus-reborn` (topics: `relate`, `relate-neo4j-
 
 ## Demo
 
-The approved demonstration is a 1:55.6 H.264 video at 1920×1080/30 fps. Its public, no-login URL will be added before publication. The release source is the V2 cut; the earlier video is not the submission version.
+The approved demonstration is a 1:55.6 H.264 video at 1920×1080/30 fps. Watch the public, no-login [V2 demonstration on YouTube](https://youtu.be/KFbJO2jA3Xo). The release source is the V2 cut; the earlier video is not the submission version.
 
 ## What it does
 
