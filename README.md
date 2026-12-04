@@ -99,7 +99,7 @@ Release evidence also records 176 passed and 1 skipped test in the 177-test nati
 
 ## AI disclosure
 
-This project was designed and implemented with AI assistance: ChatGPT (OpenAI), Kiro with Claude Opus (Anthropic), and Antigravity. All code, tests, native Relate runs and measurements were executed and checked locally. Third-party components are listed in `THIRD_PARTY_NOTICES.md`.
+This project was designed and implemented with AI assistance: ChatGPT (OpenAI), Gemini (Google), Kiro with Claude Opus (Anthropic), and Antigravity. OpenAI Codex was not used. All code, tests, native Relate runs and measurements were executed and checked locally. Third-party components are listed in `THIRD_PARTY_NOTICES.md`.
 
 ## Verification scope
 
