@@ -1,0 +1,4 @@
+# runtime dependencies
+pydantic==2.9.2
+httpx==0.27.2  # HTTP client
+structlog>=24.1

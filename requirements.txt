@@ -1,0 +1,8 @@
+# Runtime (pinned versions verified on Windows 11 / Python 3.13)
+relate-db==1.5.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+packaging==26.4
+defusedxml==0.7.1
+# Optional PDF export
+reportlab==4.4.9

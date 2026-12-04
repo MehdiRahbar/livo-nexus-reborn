@@ -1,0 +1,10 @@
+{
+  "service": "acme-billing-worker",
+  "environment": "production",
+  "timeout_ms": 8000,
+  "max_retries": 2,
+  "tls_enabled": true,
+  "endpoints": ["https://billing.acme.example/api"],
+  "allowed_tools": ["read_invoices", "emit_receipt"],
+  "debug": true
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="acme_billing" tests="4" failures="0" errors="0" skipped="0">
+    <testcase classname="test_worker" name="test_total_empty"/>
+    <testcase classname="test_worker" name="test_total_single"/>
+    <testcase classname="test_worker" name="test_total_many"/>
+    <testcase classname="test_worker" name="test_currency"/>
+  </testsuite>
+</testsuites>

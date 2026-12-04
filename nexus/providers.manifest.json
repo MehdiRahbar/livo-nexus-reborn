@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "contract_version": "r3-contract-1",
+  "note": "Trusted built-in providers only. A graph Tool node is runnable only if its id, requires and produces match an entry here and its version (when present) equals the entry version. Nothing listed here is downloaded or discovered at runtime.",
+  "providers": [
+    {"id": "csv_clean", "version": "1.0.0", "requires": ["csv"], "produces": "rows", "cost": 1, "mission": "csv", "install": true},
+    {"id": "csv_jinja_direct", "version": "1.0.0", "requires": ["rows"], "produces": "sales_html", "cost": 1, "mission": "csv", "install": true},
+    {"id": "csv_sqlite_summary", "version": "1.0.0", "requires": ["rows"], "produces": "sales_stats", "cost": 2, "mission": "csv", "install": true},
+    {"id": "csv_render", "version": "1.0.0", "requires": ["sales_stats"], "produces": "sales_html", "cost": 2, "mission": "csv", "install": true},
+    {"id": "text_clean", "version": "1.1.0", "requires": ["text"], "produces": "words", "cost": 1, "mission": "text", "install": true},
+    {"id": "text_direct", "version": "1.0.0", "requires": ["words"], "produces": "text_html", "cost": 1, "mission": "text", "install": true},
+    {"id": "text_summary", "version": "1.0.0", "requires": ["words"], "produces": "text_stats", "cost": 2, "mission": "text", "install": true},
+    {"id": "text_render", "version": "1.0.0", "requires": ["text_stats"], "produces": "text_html", "cost": 2, "mission": "text", "install": true},
+    {"id": "config_parse", "version": "1.1.0", "requires": ["config"], "produces": "config_entries", "cost": 1, "mission": "config", "install": true},
+    {"id": "config_direct_audit", "version": "1.0.0", "requires": ["config_entries"], "produces": "config_html", "cost": 1, "mission": "config", "install": true},
+    {"id": "config_policy_eval", "version": "1.0.0", "requires": ["config_entries"], "produces": "config_findings", "cost": 2, "mission": "config", "install": true},
+    {"id": "config_render", "version": "1.0.0", "requires": ["config_findings"], "produces": "config_html", "cost": 2, "mission": "config", "install": true},
+
+    {"id": "rg_deps_packaging", "version": "1.0.0", "requires": ["rg_manifests"], "produces": "rg_deps", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_deps_strict", "version": "1.0.0", "requires": ["rg_manifests"], "produces": "rg_deps", "cost": 2, "mission": "guardian", "install": true},
+    {"id": "rg_check_deps", "version": "1.0.0", "requires": ["rg_deps"], "produces": "rg_f_deps", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_check_license", "version": "1.0.0", "requires": ["rg_deps", "rg_licenses"], "produces": "rg_f_license", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_check_readme", "version": "1.0.1", "requires": ["rg_readmes"], "produces": "rg_f_readme", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_scan_secrets", "version": "1.0.0", "requires": ["rg_texts"], "produces": "rg_f_secrets", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_scan_secrets_lines", "version": "1.0.0", "requires": ["rg_texts"], "produces": "rg_f_secrets", "cost": 2, "mission": "guardian", "install": false},
+    {"id": "rg_check_tests", "version": "1.0.0", "requires": ["rg_tests"], "produces": "rg_f_tests", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_check_config", "version": "1.0.0", "requires": ["rg_configs"], "produces": "rg_f_config", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_report_direct", "version": "1.0.0", "requires": ["rg_capture", "rg_f_config", "rg_f_deps", "rg_f_license", "rg_f_readme", "rg_f_secrets", "rg_f_tests"], "produces": "rg_report_html", "cost": 1, "mission": "guardian", "install": true},
+    {"id": "rg_summarize", "version": "1.0.0", "requires": ["rg_capture", "rg_f_config", "rg_f_deps", "rg_f_license", "rg_f_readme", "rg_f_secrets", "rg_f_tests"], "produces": "rg_summary", "cost": 2, "mission": "guardian", "install": true},
+    {"id": "rg_render", "version": "1.0.0", "requires": ["rg_summary"], "produces": "rg_report_html", "cost": 2, "mission": "guardian", "install": true}
+  ]
+}

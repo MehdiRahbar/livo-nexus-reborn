@@ -1,0 +1,22 @@
+# Not executed for this candidate (no GitHub run was made). Matrix prepared for the public repository.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Unit and native Relate tests
+        env:
+          NEXUS_REQUIRE_RELATE: '1'
+        run: python -m unittest discover -s tests -v

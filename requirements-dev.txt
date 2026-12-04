@@ -1,0 +1,6 @@
+# Verification only (never imported by nexus/)
+-r requirements.txt
+hypothesis==6.170.27
+networkx==3.7
+playwright==1.65.3
+axe-playwright-python==0.1.10

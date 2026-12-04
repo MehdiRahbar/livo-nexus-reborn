@@ -1,0 +1,98 @@
+{
+  "adaptive": false,
+  "artifacts": [
+    {
+      "depends_on": [],
+      "intact": true,
+      "kind": "csv",
+      "producer": "input",
+      "sha256": "0209b92e6902f4f5c4b0b7bbc0add9699f6df5bbba5bddaf5982087cca22fcab"
+    },
+    {
+      "depends_on": [
+        {
+          "kind": "csv",
+          "sha256": "0209b92e6902f4f5c4b0b7bbc0add9699f6df5bbba5bddaf5982087cca22fcab"
+        }
+      ],
+      "intact": true,
+      "kind": "rows",
+      "producer": "csv_clean",
+      "sha256": "865da81176a248cb01fb79a2bd926dc7d7a2cd8e55c4e3c50c07ff353b0cfdef"
+    },
+    {
+      "depends_on": [
+        {
+          "kind": "rows",
+          "sha256": "865da81176a248cb01fb79a2bd926dc7d7a2cd8e55c4e3c50c07ff353b0cfdef"
+        }
+      ],
+      "intact": true,
+      "kind": "sales_html",
+      "producer": "csv_jinja_direct",
+      "sha256": "93d04881bab24b3de07197966bc83af161af713e9d3ae5fd865f1cd58dc90b7c"
+    }
+  ],
+  "blocked": [],
+  "calls": [
+    "csv_clean",
+    "csv_jinja_direct"
+  ],
+  "catalog": [
+    {
+      "cost": 1,
+      "id": "csv_clean",
+      "produces": "rows",
+      "requires": [
+        "csv"
+      ]
+    },
+    {
+      "cost": 1,
+      "id": "csv_jinja_direct",
+      "produces": "sales_html",
+      "requires": [
+        "rows"
+      ]
+    },
+    {
+      "cost": 2,
+      "id": "csv_render",
+      "produces": "sales_html",
+      "requires": [
+        "sales_stats"
+      ]
+    },
+    {
+      "cost": 2,
+      "id": "csv_sqlite_summary",
+      "produces": "sales_stats",
+      "requires": [
+        "rows"
+      ]
+    }
+  ],
+  "error": null,
+  "goal": "sales_html",
+  "mode": "RELATE",
+  "profile": "normal-studio-v1",
+  "run_id": "2ae1f7a420a24eadb91cd0a4b67a5da3",
+  "success": true,
+  "trace": [
+    [
+      "csv_clean",
+      "PASS"
+    ],
+    [
+      "csv_jinja_direct",
+      "PASS"
+    ]
+  ],
+  "version": 1,
+  "weights": {
+    "csv_clean": 1,
+    "csv_jinja_direct": 1,
+    "csv_render": 2,
+    "csv_sqlite_summary": 2
+  }
+}

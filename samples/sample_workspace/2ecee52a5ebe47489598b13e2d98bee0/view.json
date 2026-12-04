@@ -1,0 +1,122 @@
+{
+  "adaptive": false,
+  "artifacts": [
+    {
+      "depends_on": [],
+      "intact": true,
+      "kind": "config",
+      "producer": "input",
+      "sha256": "78b46aded6c5d71ea0c525345c7ebea1b1a01e7796200054c4c420a49cdc92f4"
+    },
+    {
+      "depends_on": [
+        {
+          "kind": "config",
+          "sha256": "78b46aded6c5d71ea0c525345c7ebea1b1a01e7796200054c4c420a49cdc92f4"
+        }
+      ],
+      "intact": true,
+      "kind": "config_entries",
+      "producer": "config_parse",
+      "sha256": "287cd4b7e7644566b077ea8d8ace250592e5384a31259ff43d8c5c648b3611e9"
+    },
+    {
+      "depends_on": [
+        {
+          "kind": "config_entries",
+          "sha256": "287cd4b7e7644566b077ea8d8ace250592e5384a31259ff43d8c5c648b3611e9"
+        }
+      ],
+      "intact": true,
+      "kind": "config_findings",
+      "producer": "config_policy_eval",
+      "sha256": "71267a245f85cb94ce277cfcaa70f028a696a0aa0f18c489cc819f91f660c409"
+    },
+    {
+      "depends_on": [
+        {
+          "kind": "config_findings",
+          "sha256": "71267a245f85cb94ce277cfcaa70f028a696a0aa0f18c489cc819f91f660c409"
+        }
+      ],
+      "intact": true,
+      "kind": "config_html",
+      "producer": "config_render",
+      "sha256": "1f0d0fbff2e612df633359dbf331560170f508ddbc4f0fdd4f7c81413765b2bc"
+    }
+  ],
+  "blocked": [
+    "config_direct_audit"
+  ],
+  "calls": [
+    "config_parse",
+    "config_direct_audit",
+    "config_policy_eval",
+    "config_render"
+  ],
+  "catalog": [
+    {
+      "cost": 1,
+      "id": "config_direct_audit",
+      "produces": "config_html",
+      "requires": [
+        "config_entries"
+      ]
+    },
+    {
+      "cost": 1,
+      "id": "config_parse",
+      "produces": "config_entries",
+      "requires": [
+        "config"
+      ]
+    },
+    {
+      "cost": 2,
+      "id": "config_policy_eval",
+      "produces": "config_findings",
+      "requires": [
+        "config_entries"
+      ]
+    },
+    {
+      "cost": 2,
+      "id": "config_render",
+      "produces": "config_html",
+      "requires": [
+        "config_findings"
+      ]
+    }
+  ],
+  "error": null,
+  "goal": "config_html",
+  "mode": "RELATE",
+  "profile": "controlled-studio-v1",
+  "run_id": "2ecee52a5ebe47489598b13e2d98bee0",
+  "success": true,
+  "trace": [
+    [
+      "config_parse",
+      "PASS"
+    ],
+    [
+      "config_direct_audit",
+      "BLOCKED"
+    ],
+    [
+      "config_policy_eval",
+      "PASS"
+    ],
+    [
+      "config_render",
+      "PASS"
+    ]
+  ],
+  "version": 1,
+  "weights": {
+    "config_direct_audit": 1,
+    "config_parse": 1,
+    "config_policy_eval": 2,
+    "config_render": 2
+  }
+}
